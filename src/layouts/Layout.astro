@@ -1,6 +1,15 @@
 ---
 import '../styles/global.css';
-import MatrixBackground from '../components/MatrixBackground.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Temitayo Salaudeen · Software Engineer',
+  description = 'Software engineer building fast, accessible, scalable web products.',
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -8,50 +17,35 @@ import MatrixBackground from '../components/MatrixBackground.astro';
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width' />
-    <link rel='icon' type='image/svg+xml' href='/favicon.webp' />
+    <meta name='description' content={description} />
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
     <meta name='generator' content={Astro.generator} />
+    <meta name='theme-color' content='#0a0a0a' />
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link
-      href='https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap'
       rel='stylesheet'
     />
-    <title>Temitayo - Developer Portfolio</title>
+    <title>{title}</title>
   </head>
-  <body>
-    <MatrixBackground />
-    <main id='content-wrapper'>
-      <slot />
-    </main>
+  <body class='bg-background text-foreground'>
+    <slot />
+
     <script>
-      // Simple Scroll Observer
-      const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1,
-      };
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -10% 0px' }
+      );
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); // Only animate once
-          }
-        });
-      }, observerOptions);
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const revealElements = document.querySelectorAll('.reveal');
-        revealElements.forEach((el) => observer.observe(el));
-      });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     </script>
   </body>
 </html>
-
-<style is:global>
-  /* Imported in frontmatter if possible, or left empty if using import in script */
-  #content-wrapper {
-    position: relative;
-    z-index: 1;
-  }
-</style>

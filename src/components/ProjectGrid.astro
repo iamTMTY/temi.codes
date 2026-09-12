@@ -1,0 +1,145 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  items: Project[];
+  columns?: 2 | 3;
+}
+
+const { items, columns = 3 }: Props = Astro.props;
+
+// Dashed dividers between cells, resolved per breakpoint so the grid never
+// leaves an orphan border on a row it does not have.
+const border = (i: number) => {
+  if (columns === 2) {
+    return [
+      i % 2 !== 0 ? 'sm:border-l sm:border-dashed sm:border-border' : '',
+      i >= 2 ? 'sm:border-t sm:border-dashed sm:border-border' : '',
+      i >= 1 ? 'max-sm:border-t max-sm:border-dashed max-sm:border-border' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  return [
+    i % 3 !== 0 ? 'lg:border-l lg:border-dashed lg:border-border' : '',
+    i % 2 !== 0
+      ? 'sm:max-lg:border-l sm:max-lg:border-dashed sm:max-lg:border-border'
+      : '',
+    i >= 3 ? 'lg:border-t lg:border-dashed lg:border-border' : '',
+    i >= 2
+      ? 'sm:max-lg:border-t sm:max-lg:border-dashed sm:max-lg:border-border'
+      : '',
+    i >= 1 ? 'max-sm:border-t max-sm:border-dashed max-sm:border-border' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+};
+
+const gridCols =
+  columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+
+// The outbound link for a card. A live site wins, then the package, then the
+// source, so every card gets a second action instead of only the ones deployed.
+const outbound = (project: Project) => {
+  const find = (label: string) =>
+    project.links.find((l) => l.label.toLowerCase().includes(label));
+
+  const live = find('live');
+  if (live) return { href: live.href, label: 'See live' };
+
+  const npm = find('npm');
+  if (npm) return { href: npm.href, label: 'See on npm' };
+
+  const source = find('github');
+  if (source) return { href: source.href, label: 'See source' };
+
+  return null;
+};
+---
+
+<div class={`grid ${gridCols}`}>
+  {
+    items.map((project, i) => (
+      <div
+        class={`group relative flex flex-col px-6 py-8 transition-colors hover:bg-white/[0.02] ${border(i)}`}
+      >
+        <span class='cell-accent' aria-hidden='true' />
+
+        {/* <div class='flex items-start justify-between gap-4'>
+          <p class='flex flex-wrap items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
+            {project.category}
+            {project.deprecated && (
+              <span class='border border-white/[0.14] px-1.5 py-0.5 text-[10px] text-white/45'>
+                Deprecated
+              </span>
+            )}
+          </p>
+          <span class='font-mono text-[11px] text-white/25 transition-colors group-hover:text-white/60'>
+            {String(i + 1).padStart(2, '0')}
+          </span>
+        </div> */}
+
+        <h3 class='mt-4 text-lg font-semibold tracking-tight text-foreground'>
+          {project.title}
+        </h3>
+        <p class='mt-2 flex-1 text-sm leading-relaxed text-muted-foreground'>
+          {project.summary}
+        </p>
+
+        <div class='mt-5 flex flex-wrap gap-1.5'>
+          {project.tech.slice(0, 4).map((t) => (
+            <span class='rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 font-mono text-[10.5px] text-white/50 transition-colors group-hover:border-white/[0.12] group-hover:text-white/70'>
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <div class='mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium'>
+          <a
+            href={`/projects/${project.slug}`}
+            class='group/link inline-flex items-center gap-2 text-foreground'
+          >
+            <span class='relative'>
+              Read more
+              <span
+                class='absolute -bottom-0.5 left-0 h-px w-full bg-white/40 transition-colors duration-300 group-hover/link:bg-white'
+                aria-hidden='true'
+              />
+            </span>
+            <span
+              class='transition-transform duration-300 group-hover/link:translate-x-1'
+              aria-hidden='true'
+            >
+              &rarr;
+            </span>
+          </a>
+
+          {outbound(project) && (
+            <a
+              href={outbound(project)!.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              class='group/link inline-flex items-center gap-2 text-foreground'
+            >
+              <span class='relative'>
+                {outbound(project)!.label}
+                <span
+                  class='absolute -bottom-0.5 left-0 h-px w-full bg-white/40 transition-colors duration-300 group-hover/link:bg-white'
+                  aria-hidden='true'
+                />
+              </span>
+              <span
+                class='inline-block transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5'
+                aria-hidden='true'
+              >
+                &nearr;
+              </span>
+              <span class='sr-only'>(opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      </div>
+    ))
+  }
+</div>

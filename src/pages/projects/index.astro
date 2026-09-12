@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { projects } from '../../data/projects';
+
+const count = String(projects.length).padStart(2, '0');
+const live = projects.filter((p) => !p.deprecated).length;
+---
+
+<Layout
+  title='Projects · Temitayo Salaudeen'
+  description='Everything I have built and shipped, with the honest state of each one.'
+>
+  <Navbar />
+
+  <div class='page-rails flex flex-col'>
+    <section class='rail-bounded px-6 pb-10 pt-32 sm:pt-40'>
+      <p
+        class='reveal font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground'
+      >
+        Projects
+      </p>
+      <h1
+        class='reveal mt-3 max-w-2xl text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.05] tracking-tight'
+      >
+        Everything I've built
+        <span class='font-serif font-normal italic text-muted-foreground'>
+          and shipped
+        </span>
+      </h1>
+      <p class='reveal mt-4 max-w-md text-base text-muted-foreground'>
+        Side projects, tools, and experiments. Each one has a write-up covering
+        why I built it, how it works, and where it honestly stands.
+      </p>
+    </section>
+
+    <div class='relative'>
+      <span class='plus plus-left -top-[5px] hidden sm:block' aria-hidden='true'
+      ></span>
+      <span
+        class='plus plus-right -top-[5px] hidden sm:block'
+        aria-hidden='true'></span>
+
+      <div class='rail-bounded border-t border-border'>
+        <ProjectGrid items={projects} columns={2} />
+      </div>
+    </div>
+
+    <div class='section-divider' aria-hidden='true'></div>
+
+    <section class='rail-bounded px-6 py-8'>
+      <p
+        class='font-mono text-[11px] uppercase tracking-wide text-muted-foreground'
+      >
+        <span class='text-white/70'>{count}</span> projects
+        <span class='mx-2 text-white/20'>/</span>
+        <span class='text-white/70'>{live}</span> still maintained
+      </p>
+    </section>
+  </div>
+
+  <Footer />
+</Layout>

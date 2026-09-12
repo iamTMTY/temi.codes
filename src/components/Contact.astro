@@ -1,121 +1,122 @@
 ---
+import Button from './ui/Button.astro';
 
+const channels = [
+  {
+    label: 'Email',
+    value: 'salaudeen.t@gmail.com',
+    href: 'mailto:salaudeen.t@gmail.com',
+    external: false,
+  },
+  {
+    label: 'GitHub',
+    value: '@iamTMTY',
+    href: 'https://github.com/iamTMTY',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    value: '/in/tmtys',
+    href: 'https://www.linkedin.com/in/tmtys',
+    external: true,
+  },
+];
 ---
 
-<section id='contact' class='contact-section'>
-  <div class='container'>
-    <div class='contact-wrapper reveal'>
-      <h2 class='section-title'>
-        Ready to <span class='highlight'>Collaborate?</span>
-      </h2>
-      <p class='contact-text'>
-        I am currently available for freelance projects and full-time
-        opportunities. If you have an idea that needs engineering, let's discuss
-        it.
-      </p>
+<section id='contact' class='relative'>
+  <div
+    class='rail-bounded flex flex-col items-center px-6 py-20 text-center sm:py-28'
+  >
+    <p
+      class='reveal font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground'
+    >
+      Get in touch
+    </p>
+    <h2
+      class='reveal mt-4 max-w-2xl text-[clamp(2rem,5vw,3.75rem)] font-bold leading-[1.02] tracking-tight'
+    >
+      Let's build something
+      <span class='font-serif font-normal italic text-muted-foreground'>
+        worth using
+      </span>
+    </h2>
+    <p class='reveal mt-5 max-w-md text-base text-muted-foreground sm:text-lg'>
+      I'm open to freelance work and full-time roles. If you have an idea that
+      needs engineering, I'd love to hear about it.
+    </p>
 
-      <div class='contact-actions'>
-        <a
-          href='mailto:salaudeen.t@gmail.com'
-          class='btn'
-          data-text='Send an Email'>Send an Email</a
+    <div class='reveal mt-9 flex flex-col items-center gap-3 sm:flex-row'>
+      <Button href='mailto:salaudeen.t@gmail.com' size='lg'>
+        Send an email
+        <span
+          class='transition-transform duration-300 group-hover:translate-x-0.5'
+          aria-hidden='true'>&rarr;</span
         >
-        <div class='social-links'>
-          <a
-            href='https://github.com/iamTMTY'
-            target='_blank'
-            class='social-btn'>GitHub</a
-          >
-          <a
-            href='https://www.linkedin.com/in/tmtys'
-            target='_blank'
-            class='social-btn'>LinkedIn</a
-          >
-          <!-- <a href='#' target='_blank' class='social-btn'>Twitter</a> -->
-        </div>
+      </Button>
+      <Button
+        href='/temitayo-salaudeen.pdf'
+        external
+        variant='outline'
+        size='lg'
+      >
+        Download resume
+      </Button>
+    </div>
+
+    <p
+      class='reveal mt-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-muted-foreground'
+    >
+      <span class='relative flex size-1.5'>
+        <span
+          class='absolute inline-flex h-full w-full animate-ping rounded-full bg-white/50 opacity-75'
+        ></span>
+        <span class='relative inline-flex size-1.5 rounded-full bg-white/70'
+        ></span>
+      </span>
+      Usually replies within a day
+    </p>
+  </div>
+
+  <div class='relative'>
+    <span class='plus plus-left -top-[5px] hidden sm:block' aria-hidden='true'
+    ></span>
+    <span class='plus plus-right -top-[5px] hidden sm:block' aria-hidden='true'
+    ></span>
+
+    <div class='rail-bounded border-t border-border'>
+      <div class='grid sm:grid-cols-3'>
+        {
+          channels.map((channel, i) => (
+            <a
+              href={channel.href}
+              target={channel.external ? '_blank' : undefined}
+              rel={channel.external ? 'noopener noreferrer' : undefined}
+              class:list={[
+                'group relative flex items-center justify-between gap-4 px-6 py-7 transition-colors hover:bg-white/[0.02]',
+                i !== 0 && 'sm:border-l sm:border-dashed sm:border-border',
+                i !== 0 &&
+                  'max-sm:border-t max-sm:border-dashed max-sm:border-border',
+              ]}
+            >
+              <span class='cell-accent' aria-hidden='true' />
+              <span class='min-w-0'>
+                <span class='block font-mono text-[10.5px] uppercase tracking-wide text-muted-foreground'>
+                  {channel.label}
+                </span>
+                <span class='mt-1.5 block truncate text-sm text-foreground'>
+                  {channel.value}
+                </span>
+              </span>
+              <span
+                class='shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground'
+                aria-hidden='true'
+              >
+                &nearr;
+              </span>
+            </a>
+          ))
+        }
       </div>
     </div>
   </div>
 </section>
-
-<style>
-  .contact-section {
-    padding: 6rem 0; /* Extra spacing for focus */
-    text-align: center;
-  }
-
-  .contact-wrapper {
-    max-width: 800px;
-    margin: 0 auto;
-    /* background: linear-gradient(
-      180deg,
-      var(--color-bg-card) 0%,
-      transparent 100%
-    ); */
-    background: rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(10px);
-    padding: 3rem;
-    border: 1px solid var(--color-bg-accent);
-    border-radius: 16px;
-    position: relative;
-  }
-
-  @media (max-width: 768px) {
-    .contact-wrapper {
-      padding: 2rem 1.5rem;
-    }
-  }
-
-  /* Glowing top border */
-  .contact-wrapper::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 20%;
-    right: 20%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-primary),
-      transparent
-    );
-  }
-
-  .highlight {
-    color: var(--color-primary);
-  }
-
-  .contact-text {
-    font-size: 1.25rem;
-    color: var(--color-text-muted);
-    margin-bottom: 3rem;
-    line-height: 1.6;
-  }
-
-  .contact-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .social-btn {
-    font-family: var(--font-heading);
-    color: var(--color-text-muted);
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: color 0.2s ease;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .social-btn:hover {
-    color: var(--color-primary);
-  }
-</style>

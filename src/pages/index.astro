@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
+import Writing from '../components/Writing.astro';
 import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -10,17 +11,16 @@ import Footer from '../components/Footer.astro';
 
 <Layout>
   <Navbar />
-  <main class='main-content'>
+  <div class='page-rails flex flex-col'>
     <Hero />
-    <Projects />
+    <div class='section-divider' aria-hidden='true'></div>
     <About />
+    <div class='section-divider' aria-hidden='true'></div>
+    <Projects />
+    <!-- <div class='section-divider' aria-hidden='true'></div>
+    <Writing /> -->
+    <div class='section-divider' aria-hidden='true'></div>
     <Contact />
-  </main>
+  </div>
   <Footer />
 </Layout>
-
-<style>
-  .main-content {
-    background: #00000099;
-  }
-</style>
