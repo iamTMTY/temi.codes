@@ -462,13 +462,12 @@ export const projects: Project[] = [
     slug: 'strapi-mcp-server',
     title: 'MCP Server',
     category: 'MCP · Developer Tooling',
-    deprecated: true,
     tagline:
-      'It exposed a Strapi v5 instance to AI agents over the Model Context Protocol, under the permissions the instance already had.',
-    year: '2025',
+      'Connect AI agents to Strapi v5 through OAuth, with each call governed by the signed-in admin’s permissions.',
+    year: '2026',
     role: 'Creator & Maintainer',
-    status: 'Deprecated',
-    summary: `Expose a Strapi v5 instance as a Model Context Protocol (MCP) server. AI clients (Claude Code, Claude web, Cursor, Codex, opencode, Continue, etc.) authenticate via OAuth 2.1 + PKCE and then call tools to browse content-types, read entries, create/update drafts, list media, and upload files, all governed by Strapi's existing role-based permissions.`,
+    status: 'Open Source',
+    summary: `A maintained Strapi v5 MCP server with OAuth 2.1 + PKCE. AI clients sign in as individual admins and use 22 content and media tools, with access governed by Strapi's existing role-based permissions.`,
     shots: [
       {
         src: mcp,
@@ -478,15 +477,9 @@ export const projects: Project[] = [
           'The plugin ran as its own section of the admin. State, resource URL, OAuth mode and whether dynamic client registration is on, then live sessions and an audit trail of every tool call.',
       },
     ],
-    deprecationNote: [
-      'Strapi ships its own MCP server now. A third-party bridge that exists to expose the same content API stops being worth maintaining the moment the platform does it, and a first-party integration will track internal changes more closely than an outside package can.',
-      'The security model was a genuine difference, not a vanity feature. Strapi authenticates with a static admin token: no expiry, no rotation, no per-session identity. This ran every call as a specific user with short-lived rotating tokens, reuse detection, an audit trail, and drafts-only writes. What killed it was not that the gap was imaginary, it was that one unmaintained person cannot responsibly own an OAuth server in other people’s dependency trees, and token scoping is an obvious thing for Strapi to add themselves.',
-      'It cannot come back as a plugin either. Strapi’s MCP server lets a plugin register tools through strapi.ai.mcp, but authentication is core and there is no seam for wrapping a different token model around it. Upstream is the only route that work survives.',
-      'Use the official server. This page stays up because the design is still worth reading, particularly the PKCE flow and the decision to inherit the permission model rather than invent one.',
-    ],
     overview: [
-      'The package turned a Strapi instance into an MCP server, so agents like Claude Code and Cursor could work with CMS content directly instead of being told about it.',
-      'It read the content types and fields of the running instance at connection time and exposed them as tools, so the tool surface always matched the actual site rather than a schema compiled in at build time.',
+      'The plugin turns a Strapi instance into an MCP server, so agents like Claude Code and Cursor can work with CMS content directly. Each person signs in with OAuth rather than sharing an admin token.',
+      'It reads the content types and fields of the running instance at connection time. Its content and media tools cover reading, writing, publishing, deleting, and uploads, subject to the signed-in admin’s permissions and the client’s granted scopes.',
     ],
     why: [
       'I was copying content between a Strapi admin and a coding agent by hand, which is slow and exactly the kind of thing that should not be manual.',
@@ -504,9 +497,9 @@ export const projects: Project[] = [
           'Every call ran as the authenticated user, so an agent could do exactly what that role could do. A parallel permission system would have needed to stay in sync with the real one forever, and would have been wrong the first time they diverged.',
       },
       {
-        title: 'Drafts as the only write path',
+        title: 'Separate scopes for sensitive actions',
         description:
-          'Writes created or updated drafts and never published. Given how confidently an agent will produce plausible nonsense, keeping a human between it and live content was not a hard call.',
+          'Reading and writing content, publishing, deleting, and managing media have separate scopes. Clients need an explicit grant for sensitive actions, and Strapi’s role permissions still apply on every call.',
       },
     ],
     hard: [
@@ -522,9 +515,9 @@ export const projects: Project[] = [
       },
     ],
     honest: [
-      'Deprecated. Strapi ships this natively now and you should use theirs.',
-      'It had a small user base, mine included, before Strapi shipped their own.',
-      'The per-user OAuth model is still something Strapi’s native server does not do. I think that gap is worth closing upstream rather than in a competing package.',
+      'Strapi has a built-in MCP server, but its admin-token authentication does not cover my OAuth use cases. That is why I continue to maintain this plugin.',
+      'This is an independently maintained alternative. Compatibility with Strapi changes remains my responsibility.',
+      'The plugin is inactive until its resource URL is configured, and its clients need explicit grants for publish and delete actions.',
     ],
     tech: ['TypeScript', 'MCP SDK', 'Strapi v5', 'OAuth 2.1 + PKCE', 'Node.js'],
     links: [
@@ -533,7 +526,11 @@ export const projects: Project[] = [
         href: 'https://www.npmjs.com/package/strapi-mcp-server',
         external: true,
       },
-      { label: 'GitHub', href: 'https://github.com/iamTMTY', external: true },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/iamTMTY/strapi-mcp-server',
+        external: true,
+      },
     ],
   },
 ];

@@ -5,9 +5,17 @@ date: 2026-09-10
 tags: ['MCP', 'Strapi', 'OAuth', 'Lessons']
 ---
 
-The git history for [strapi-mcp-server](/projects/strapi-mcp-server) is six
-commits long. First commit on 29 May 2026, last on 31 May, versions 0.1.1 and
-0.1.2. Somewhere in there I found out that Strapi 5.47.0 had gone up on npm on
+**Update, 30 September 2026:** I resumed maintaining
+[strapi-mcp-server](/projects/strapi-mcp-server) and released version 0.2.0.
+Strapi's built-in MCP server still uses admin tokens and does not provide the
+OAuth flow I need. The post below records why I originally deprecated the
+package; its recommendation to use only the built-in server is no longer my
+current advice.
+
+At the time, the git history for [strapi-mcp-server](/projects/strapi-mcp-server)
+was six commits long. First commit on 29 May 2026, then last on 31 May,
+versions 0.1.1 and 0.1.2. Somewhere in there I found out that Strapi 5.47.0
+had gone up on npm on
 28 May with a native MCP server built into the CMS.
 
 The day before my first commit.
