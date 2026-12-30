@@ -165,7 +165,9 @@ button {
   height: 20px;
 }
 [data-theme='dark'] .moon,
-:root:not([data-theme='dark']) .sun {
+:root:not([data-theme='dark']) .sun,
+[data-sound='off'] .speaker,
+:root:not([data-sound='off']) .muted {
   display: none;
 }
 

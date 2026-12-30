@@ -1,3 +1,4 @@
+import { bind, play, setEnabled, setVolume } from 'cuelume';
 import { DESK, LAST, STEPS, TALL, type Drawing, type Point } from './golden';
 
 const root = document.documentElement;
@@ -271,11 +272,15 @@ stage.addEventListener('click', (e) => {
   const at = e.target as Element;
   const point = at.closest<HTMLElement>('.point');
   if (point) go(point.dataset.id === open ? '' : point.dataset.id!);
-  else if (open && !at.closest('button, a, .middle')) go('');
+  else if (open && !at.closest('button, a, .middle')) {
+    play('tap');
+    go('');
+  }
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || !open || root.dataset.view !== 'spiral') return;
   points.find((p) => p.dataset.id === open)?.focus({ preventScroll: true });
+  play('tap');
   go('');
 });
 toggle.addEventListener('click', () => {
@@ -301,6 +306,14 @@ viewButton.addEventListener('click', () =>
   }),
 );
 
+const remember = (name: string, value: string) => {
+  try {
+    localStorage[name] = value;
+  } catch {
+    /* Storage can be blocked. The choice then lasts until the page closes. */
+  }
+};
+
 const themeButton = find('#theme');
 const showTheme = () => {
   const dark = root.dataset.theme === 'dark';
@@ -320,15 +333,29 @@ themeButton.addEventListener('click', () =>
     else delete root.dataset.theme;
     void root.offsetWidth;
     delete root.dataset.still;
-    try {
-      localStorage.theme = dark ? 'dark' : 'light';
-    } catch {
-      /* Storage can be blocked. The choice then lasts until the page closes. */
-    }
+    remember('theme', dark ? 'dark' : 'light');
     showTheme();
   }),
 );
 showTheme();
+
+/* Cuelume plays a sound for everything marked data-cuelume-* in the page. */
+const soundButton = find('#sound');
+const showSound = () => {
+  const on = root.dataset.sound !== 'off';
+  setEnabled(on);
+  soundButton.setAttribute('aria-pressed', String(on));
+};
+soundButton.addEventListener('click', () => {
+  const on = root.dataset.sound === 'off';
+  root.dataset.sound = on ? 'on' : 'off';
+  remember('sound', root.dataset.sound);
+  showSound();
+  play('toggle');
+});
+showSound();
+setVolume(0.5);
+bind();
 
 /* temi.codes/#melofy opens Melofy. The old project addresses lead here too. */
 const fromHash = () => {

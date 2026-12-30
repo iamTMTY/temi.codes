@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "@fontsource-variable/zalando-sans-semiexpanded": "^6.0.1",
-    "astro": "^5.16.10"
+    "astro": "^5.16.10",
+    "cuelume": "^0.2.10"
   },
   "devDependencies": {
     "prettier": "^3.8.1",

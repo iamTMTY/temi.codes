@@ -29,6 +29,8 @@ const description =
       try {
         if (localStorage.theme === 'dark')
           document.documentElement.dataset.theme = 'dark';
+        if (localStorage.sound === 'off')
+          document.documentElement.dataset.sound = 'off';
       } catch {}
     </script>
     <noscript
