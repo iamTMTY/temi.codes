@@ -260,6 +260,7 @@ const run = () => {
 
 const go = (id: string) => {
   open = id;
+  stage.classList.remove('hint');
   for (const p of points)
     p.setAttribute('aria-pressed', String(p.dataset.id === id));
   run();

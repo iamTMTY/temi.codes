@@ -40,7 +40,7 @@ const sun =
     </div>
   </header>
 
-  <main class='stage'>
+  <main class='stage hint'>
     <svg class='drawing' aria-hidden='true'>
       <path class='squares'></path>
       <path class='curl'></path>
@@ -56,10 +56,11 @@ const sun =
     </div>
 
     {
-      items.map((item) => (
+      items.map((item, i) => (
         <button
           class:list={['point', item.kind]}
           type='button'
+          style={`--n: ${i}`}
           data-id={item.id}
           aria-pressed='false'
           aria-label={`${item.title}, ${item.meta}`}

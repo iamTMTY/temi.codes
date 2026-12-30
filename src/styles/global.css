@@ -237,7 +237,10 @@ button {
   margin-top: 4px;
 }
 .middle .links {
+  flex-wrap: nowrap;
+  column-gap: 12px;
   justify-content: center;
+  white-space: nowrap;
   font-size: var(--small);
 }
 .links a {
@@ -284,6 +287,7 @@ button {
   height: 44px;
 }
 .disc {
+  position: relative;
   display: grid;
   place-items: center;
   width: calc(var(--icon) * 11 / 6);
@@ -296,6 +300,40 @@ button {
     background-color 0.15s,
     color 0.15s,
     box-shadow 0.15s;
+}
+/* A quiet sign that the icons open: a faint ring leaves each one in turn, from the middle of the
+   spiral outwards. It plays twice at most, and spiral.ts ends it when the first item opens. */
+.hint .disc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 9s calc(1.4s + var(--n) * 0.13s) 2;
+}
+@keyframes ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
+  5% {
+    opacity: 0.4;
+  }
+  18%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes ring-still {
+  8% {
+    opacity: 0.3;
+  }
+  18% {
+    opacity: 0;
+  }
 }
 .disc svg:not(.mark) {
   width: var(--icon);
@@ -423,7 +461,10 @@ button {
   .middle {
     top: calc(50% + 4px - 57 * var(--u));
     width: calc(204 * var(--u));
-    font-size: clamp(0.8125rem, 13.5 * var(--u), 1.125rem);
+  }
+  /* No room for descriptions here. The list has them. */
+  .middle article > p:not(.quiet) {
+    display: none;
   }
   .middle h1 {
     font-size: calc(35 * var(--u));
@@ -432,7 +473,7 @@ button {
     font-size: clamp(0.8125rem, 13.5 * var(--u), 1.1875rem);
   }
   .middle h3 {
-    font-size: calc(22.5 * var(--u));
+    font-size: calc(21.5 * var(--u));
   }
   .header {
     padding-inline: 20px;
@@ -443,13 +484,6 @@ button {
   }
   .toggle {
     right: 20px;
-  }
-}
-
-@media (max-width: 359.98px) {
-  .middle {
-    top: calc(50% + 4px - 68 * var(--u));
-    font-size: 0.75rem;
   }
 }
 
@@ -477,6 +511,10 @@ button {
 .list h3 {
   font-size: 1.1875rem;
   letter-spacing: -0.02em;
+}
+/* The section above it is already called Contact. */
+.list #email h3 {
+  display: none;
 }
 .list article .quiet {
   margin: 2px 0 8px;
@@ -551,5 +589,8 @@ button {
   .point:active .disc {
     transform: none;
     opacity: 0.6;
+  }
+  .hint .disc::before {
+    animation-name: ring-still;
   }
 }

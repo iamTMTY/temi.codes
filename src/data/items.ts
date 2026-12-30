@@ -32,7 +32,7 @@ export const items: Item[] = [
     meta: 'Project, 2024',
     text: 'A Vue 3 Unsplash browser with a photo grid that has no layout shift.',
     links: [
-      { label: 'Live demo', href: 'https://masonry-unsplash.netlify.app' },
+      { label: 'Demo', href: 'https://masonry-unsplash.netlify.app' },
       { label: 'GitHub', href: 'https://github.com/iamTMTY/cowry-unsplash' },
     ],
   },
@@ -59,7 +59,7 @@ export const items: Item[] = [
     meta: 'Project, 2026',
     text: 'A Strapi v5 plugin that turns any field into a clean, unique slug as you type.',
     links: [
-      { label: 'npm', href: 'https://www.npmjs.com/package/strapi-auto-slug' },
+      { label: 'NPM', href: 'https://www.npmjs.com/package/strapi-auto-slug' },
       { label: 'GitHub', href: 'https://github.com/iamTMTY/strapi-auto-slug' },
     ],
   },
@@ -70,7 +70,7 @@ export const items: Item[] = [
     meta: 'Project, 2026',
     text: 'A webapp that scans a URL or HTML snippet for WCAG failures and names the rule behind each one.',
     links: [
-      { label: 'Live demo', href: 'https://a11y-auditor.vercel.app/' },
+      { label: 'Demo', href: 'https://a11y-auditor.vercel.app/' },
       {
         label: 'GitHub',
         href: 'https://github.com/iamTMTY/accessibility-audit',
@@ -84,8 +84,8 @@ export const items: Item[] = [
     meta: 'Project, 2026',
     text: 'A full video editor for react apps in one component. All processing happens without a server.',
     links: [
-      { label: 'Live demo', href: 'https://kutlass.vercel.app/' },
-      { label: 'npm', href: 'https://www.npmjs.com/package/kutlass' },
+      { label: 'Demo', href: 'https://kutlass.vercel.app/' },
+      { label: 'NPM', href: 'https://www.npmjs.com/package/kutlass' },
     ],
   },
   {
@@ -95,7 +95,7 @@ export const items: Item[] = [
     meta: 'Project, 2026',
     text: 'AI lyrics translation that perfectly syncs with streaming platforms: Spotify, YouTube Music and Apple Music.',
     links: [
-      { label: 'Live demo', href: 'https://melofy.temi.codes' },
+      { label: 'Demo', href: 'https://melofy.temi.codes' },
       { label: 'GitHub', href: 'https://github.com/iamTMTY/melofy' },
     ],
   },
@@ -106,18 +106,18 @@ export const items: Item[] = [
     meta: 'Project, 2026',
     text: 'A plugin that turns your Strapi v5 instance into an MCP Server.',
     links: [
-      { label: 'npm', href: 'https://www.npmjs.com/package/strapi-mcp-server' },
+      { label: 'NPM', href: 'https://www.npmjs.com/package/strapi-mcp-server' },
       { label: 'GitHub', href: 'https://github.com/iamTMTY/strapi-mcp-server' },
     ],
   },
   {
     id: 'email',
     kind: 'email',
-    title: 'Email me',
+    title: 'Contact',
     meta: 'salaudeen.t@gmail.com',
     text: 'You can also find me on GitHub and LinkedIn.',
     links: [
-      { label: 'Send an email', href: 'mailto:salaudeen.t@gmail.com' },
+      { label: 'Email', href: 'mailto:salaudeen.t@gmail.com' },
       { label: 'GitHub', href: 'https://github.com/iamTMTY' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tmtys' },
     ],
