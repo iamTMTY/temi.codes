@@ -6,13 +6,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --experimental-strip-types --test src/scripts/golden.test.ts"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^5.16.10",
-    "tailwindcss": "^4.3.3",
-    "vgpu": "^0.4.0"
+    "@fontsource-variable/zalando-sans-semiexpanded": "^6.0.1",
+    "astro": "^5.16.10"
   },
   "devDependencies": {
     "prettier": "^3.8.1",

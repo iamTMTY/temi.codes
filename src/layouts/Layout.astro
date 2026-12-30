@@ -1,51 +1,45 @@
 ---
+import '@fontsource-variable/zalando-sans-semiexpanded/wght.css';
+import font from '@fontsource-variable/zalando-sans-semiexpanded/files/zalando-sans-semiexpanded-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = 'Temitayo Salaudeen · Software Engineer',
-  description = 'Software engineer building fast, accessible, scalable web products.',
-} = Astro.props;
+const title = 'Temitayo Salaudeen, Web Engineer';
+const description =
+  'Temitayo Salaudeen is a web engineer at ShortPoint. Jobs and projects, placed along a golden spiral.';
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang='en' data-view='list'>
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width' />
-    <meta name='description' content={description} />
-    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
-    <meta name='generator' content={Astro.generator} />
-    <meta name='theme-color' content='#0a0a0a' />
-    <link rel='preconnect' href='https://fonts.googleapis.com' />
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-    <link
-      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap'
-      rel='stylesheet'
-    />
     <title>{title}</title>
-  </head>
-  <body class='bg-background text-foreground'>
-    <slot />
-
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -10% 0px' }
-      );
-
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    <meta name='description' content={description} />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:type' content='website' />
+    <meta name='theme-color' content='#f6f7f8' />
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+    <link rel='preload' as='font' type='font/woff2' href={font} crossorigin />
+    {
+      /* Runs before the first paint. Without JavaScript the page stays a plain list, in light. */
+    }
+    <script is:inline>
+      document.documentElement.dataset.view = 'spiral';
+      try {
+        if (localStorage.theme === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+      } catch {}
     </script>
+    <noscript
+      ><style>
+        .header button {
+          visibility: hidden;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <slot />
   </body>
 </html>

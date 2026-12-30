@@ -1,10 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()],
+  // The project pages are gone. Their old addresses open that project on the homepage.
+  redirects: {
+    '/projects': '/',
+    ...Object.fromEntries(
+      [
+        'melofy',
+        'kutlass',
+        'a11y-auditor',
+        'auto-slug',
+        'gallery',
+        'strapi-mcp-server',
+      ].map((id) => [`/projects/${id}`, `/#${id}`]),
+    ),
   },
 });
